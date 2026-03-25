@@ -3,174 +3,208 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- SEO対策: タイトルと説明文 -->
-    <title>奈良県三郷町のベビーマッサージ教室 SAKURA｜赤ちゃんとママの絆を深める</title>
-    <meta name="description" content="奈良県三郷町・王寺町エリアでベビーマッサージ教室をお探しならSAKURAへ。夜泣きや便秘のお悩み、子育ての不安を解消し、赤ちゃんとママの特別な時間を提案します。出張レッスンも受付中。">
-    <meta name="keywords" content="ベビーマッサージ, 奈良県, 三郷町, 王寺町, 夜泣き, 便秘, 子育て, 教室">
     
-    <!-- SNSシェア時の設定 (OGP) -->
+    <!-- SEO対策: 奈良県三郷町のキーワードを強化 -->
+    <title>奈良県三郷町のベビーマッサージ教室 SAKURA｜赤ちゃんとママの絆を深める</title>
+    <meta name="description" content="奈良県三郷町・王寺町エリアで人気のベビーマッサージ教室SAKURA。夜泣きや便秘、育児の不安を解消し、赤ちゃんとママの特別な時間を提案します。出張レッスンも受付中。">
+    <meta name="keywords" content="ベビーマッサージ, 奈良県, 三郷町, 王寺町, 夜泣き解消, 赤ちゃん便秘, 子育て相談">
+    
+    <!-- SNSシェア設定 -->
     <meta property="og:title" content="奈良県三郷町のベビーマッサージ教室 SAKURA">
     <meta property="og:description" content="赤ちゃんとママのこころが触れあう、特別な時間。">
     <meta property="og:type" content="website">
     
+    <!-- Tailwind CSS (デザイン用) -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
     
     <style>
         body { font-family: 'Noto Sans JP', sans-serif; color: #4a4a4a; line-height: 1.8; }
         .font-quicksand { font-family: 'Quicksand', sans-serif; }
-        .bg-sakura-pink { background-color: #fdf2f2; }
-        .text-sakura-dark { color: #d88a8a; }
-        .btn-gradient {
-            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
-            transition: all 0.3s ease;
+        
+        /* ふわっと表示させるアニメーション */
+        .fade-up { opacity: 0; transform: translateY(30px); transition: all 1s ease-out; }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+        
+        .btn-hover { transition: all 0.3s ease; }
+        .btn-hover:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        
+        /* 背景の装飾用デザイン */
+        .blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: #fdf2f2;
+            filter: blur(80px);
+            border-radius: 50%;
+            z-index: -1;
         }
-        .btn-gradient:hover { transform: scale(1.05); opacity: 0.9; }
-        section { padding: 80px 20px; }
-        .fade-in { opacity: 0; transform: translateY(20px); transition: all 0.8s ease-out; }
-        .fade-in.visible { opacity: 1; transform: translateY(0); }
     </style>
 </head>
-<body class="bg-white">
+<body class="bg-white overflow-x-hidden">
 
-    <!-- Navigation -->
-    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-sm border-b border-pink-50">
-        <div class="max-w-6xl mx-auto px-4 h-16 flex justify-between items-center">
-            <div class="text-xl font-quicksand font-bold text-pink-400">SAKURA</div>
-            <div class="hidden md:flex space-x-6 text-sm">
-                <a href="#about" class="hover:text-pink-400">教室について</a>
-                <a href="#menu" class="hover:text-pink-400">レッスン内容</a>
-                <a href="#access" class="hover:text-pink-400">アクセス</a>
+    <!-- ナビゲーションバー -->
+    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-pink-50">
+        <div class="max-w-6xl mx-auto px-6 h-20 flex justify-between items-center">
+            <div class="flex flex-col">
+                <span class="text-2xl font-quicksand font-bold text-pink-400 tracking-tighter uppercase">SAKURA</span>
+                <span class="text-[10px] text-gray-400 leading-none">Baby Massage Salon</span>
             </div>
-            <!-- ここにGoogleフォームのURLを入れてください -->
-            <a href="YOUR_GOOGLE_FORM_URL" target="_blank" class="text-xs bg-pink-400 text-white px-4 py-2 rounded-full font-bold">ご予約・相談</a>
+            <div class="hidden md:flex space-x-8 text-sm font-medium">
+                <a href="#about" class="hover:text-pink-400 transition">教室について</a>
+                <a href="#menu" class="hover:text-pink-400 transition">メニュー</a>
+                <a href="#contact" class="hover:text-pink-400 transition">アクセス</a>
+            </div>
+            <!-- 【重要】YOUR_GOOGLE_FORM_URL を自分のフォームURLに書き換えてください -->
+            <a href="YOUR_GOOGLE_FORM_URL" target="_blank" class="bg-pink-400 text-white px-6 py-2.5 rounded-full text-xs font-bold btn-hover">ご予約・相談</a>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <header class="pt-32 pb-20 bg-sakura-pink relative overflow-hidden">
-        <div class="max-w-6xl mx-auto px-4 text-center relative z-10">
-            <h1 class="text-3xl md:text-5xl font-bold mb-6 leading-tight">
-                奈良県三郷町で、<br>
-                赤ちゃんとママの<br>
-                「こころ」が通う特別な体験を。
-            </h1>
-            <p class="text-gray-600 mb-10 max-w-xl mx-auto">
-                ベビーマッサージは最高の「心の栄養」。<br>
-                温かな手で触れることで、一生の宝物になる親子の絆を育みます。
-            </p>
-            <div class="flex flex-col sm:flex-row justify-center gap-4">
-                <a href="YOUR_GOOGLE_FORM_URL" target="_blank" class="btn-gradient text-white px-10 py-4 rounded-full font-bold shadow-lg text-lg">
-                    無料相談・予約はこちら
-                </a>
+    <!-- メインビジュアル -->
+    <header class="relative pt-40 pb-24 overflow-hidden">
+        <div class="blob -top-20 -right-20"></div>
+        <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center text-center md:text-left">
+            <div class="fade-up">
+                <span class="inline-block px-4 py-1 rounded-full bg-pink-100 text-pink-500 text-xs font-bold mb-6">奈良県三郷町・王寺町エリア</span>
+                <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-8">
+                    赤ちゃんとママの<br>
+                    <span class="text-pink-400">「こころ」</span>が通い合う<br>
+                    愛おしい時間を。
+                </h1>
+                <p class="text-gray-500 mb-10 text-lg">
+                    ベビーマッサージは最高の「心の栄養」です。<br>
+                    肌の温もりを通じて、一生の宝物になる親子の絆を育みます。
+                </p>
+                <div class="flex flex-wrap justify-center md:justify-start gap-4">
+                    <a href="YOUR_GOOGLE_FORM_URL" target="_blank" class="bg-pink-400 text-white px-8 py-4 rounded-full font-bold text-lg btn-hover shadow-lg">体験レッスンを予約する</a>
+                </div>
+            </div>
+            <div class="relative fade-up" style="transition-delay: 0.2s;">
+                <div class="aspect-[4/5] bg-pink-50 rounded-[40px] overflow-hidden shadow-2xl border-8 border-white flex items-center justify-center">
+                    <div class="text-pink-200 font-bold px-10 text-center italic">
+                        
+                    </div>
+                </div>
+                <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-xl border border-pink-50 text-center hidden md:block">
+                    <p class="text-pink-400 font-bold text-xl">少人数制</p>
+                    <p class="text-xs text-gray-400 tracking-wider font-medium">安心のアットホーム空間</p>
+                </div>
             </div>
         </div>
-        <!-- 装飾用 -->
-        <div class="absolute -top-20 -left-20 w-64 h-64 bg-white rounded-full opacity-50"></div>
-        <div class="absolute -bottom-20 -right-20 w-96 h-96 bg-white rounded-full opacity-50"></div>
     </header>
 
-    <!-- SEO Content Section -->
-    <section id="about" class="bg-white">
-        <div class="max-w-4xl mx-auto">
-            <div class="text-center mb-12">
-                <h2 class="text-2xl font-bold mb-4">こんなお悩みありませんか？</h2>
-                <div class="w-16 h-1 bg-pink-200 mx-auto"></div>
+    <!-- お悩み解決セクション -->
+    <section id="about" class="py-24 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <div class="mb-16 fade-up text-center">
+                <h2 class="text-2xl md:text-3xl font-bold mb-4 italic text-gray-700">こんなお悩みありませんか？</h2>
+                <div class="w-12 h-1 bg-pink-300 mx-auto"></div>
             </div>
-            <div class="grid md:grid-cols-2 gap-10">
-                <div class="bg-pink-50 p-8 rounded-3xl border-l-4 border-pink-300">
-                    <ul class="space-y-4 font-medium text-gray-700">
-                        <li>・夜泣きが続いてママも寝不足…</li>
-                        <li>・赤ちゃんの便秘を解消したい…</li>
-                        <li>・子育てについて話せる仲間がほしい…</li>
-                        <li>・初めての育児で不安がいっぱい…</li>
+            
+            <div class="grid md:grid-cols-2 gap-8 mb-16 text-left">
+                <div class="bg-white p-8 rounded-3xl shadow-sm border-l-4 border-pink-300 fade-up">
+                    <ul class="space-y-4">
+                        <li class="flex items-start"><span class="text-pink-300 mr-2 text-xl font-bold leading-none">・</span>夜泣きが続いてママも寝不足がつらい…</li>
+                        <li class="flex items-start"><span class="text-pink-300 mr-2 text-xl font-bold leading-none">・</span>赤ちゃんの便秘を解消してあげたい…</li>
+                        <li class="flex items-start"><span class="text-pink-300 mr-2 text-xl font-bold leading-none">・</span>子育ての不安を話せる場所がほしい…</li>
                     </ul>
                 </div>
-                <div>
-                    <p class="mb-6">
-                        奈良県三郷町にあるベビーマッサージ教室「SAKURA」では、そんなママたちの心に寄り添う時間を大切にしています。
+                <div class="fade-up" style="transition-delay: 0.2s;">
+                    <p class="mb-6 font-bold text-gray-800 text-lg leading-relaxed">
+                        奈良県三郷町にある「SAKURA」は、ママの心に寄り添うベビーマッサージ教室です。
                     </p>
-                    <p class="text-sm text-gray-600 leading-loose">
-                        ただマッサージを教えるだけでなく、赤ちゃんのサインを読み取るコツや、ママがリフレッシュできるアットホームな空間を提供。三郷町、王寺町、斑鳩町など、近郊への出張レッスンも承っております。
+                    <p class="text-sm text-gray-500 leading-relaxed">
+                        マッサージの技術をお伝えするのはもちろん、ふれあい遊びを通じて赤ちゃんのサインを読み取るコツもお話しします。三郷町、王寺町、斑鳩町エリアでの出張レッスンも承ります。
                     </p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Lesson Menu -->
-    <section id="menu" class="bg-gray-50">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-12">
-                <h2 class="text-3xl font-bold mb-4 font-quicksand uppercase tracking-wider">Lesson</h2>
-                <p class="text-pink-400 font-bold">レッスン内容</p>
+    <!-- レッスンメニュー -->
+    <section id="menu" class="py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <div class="mb-16 fade-up">
+                <h2 class="text-3xl font-bold mb-4 font-quicksand uppercase tracking-widest">Lesson Menu</h2>
+                <p class="text-pink-400 font-bold tracking-widest">レッスン内容</p>
             </div>
+            
             <div class="grid md:grid-cols-3 gap-8">
-                <!-- Card 1 -->
-                <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
+                <!-- 体験 -->
+                <div class="bg-white p-10 rounded-[40px] border border-gray-100 shadow-sm hover:shadow-xl transition-shadow flex flex-col fade-up">
                     <h3 class="text-xl font-bold mb-4">体験レッスン</h3>
-                    <p class="text-sm mb-6 text-gray-500">初めての方へ。オイルテスト付きで安心してご参加いただけます。</p>
-                    <div class="text-2xl font-bold text-pink-400 mb-6">¥2,500 <span class="text-xs text-gray-400">/ 60分</span></div>
-                    <a href="YOUR_GOOGLE_FORM_URL" target="_blank" class="block text-center border-2 border-pink-200 py-2 rounded-full text-pink-400 font-bold hover:bg-pink-50 transition">申し込む</a>
+                    <p class="text-sm text-gray-400 mb-8 flex-grow leading-relaxed">まずはここから。オイルテストと全身の軽いマッサージを体験いただけます。</p>
+                    <div class="text-3xl font-bold text-pink-400 mb-8 font-quicksand">¥2,500 <span class="text-xs text-gray-400 font-normal">/ 60分</span></div>
+                    <a href="YOUR_GOOGLE_FORM_URL" target="_blank" class="block text-center py-3 rounded-full border-2 border-pink-200 text-pink-400 font-bold hover:bg-pink-400 hover:text-white transition">予約する</a>
                 </div>
-                <!-- Card 2 (Recommended) -->
-                <div class="bg-white p-8 rounded-3xl shadow-xl border-2 border-pink-200 relative">
-                    <span class="absolute -top-4 left-1/2 -translate-x-1/2 bg-pink-400 text-white px-4 py-1 rounded-full text-xs font-bold">おすすめ</span>
+                
+                <!-- 人気 -->
+                <div class="bg-pink-50 p-10 rounded-[40px] border-2 border-pink-200 shadow-xl relative transform md:scale-105 z-10 flex flex-col fade-up" style="transition-delay: 0.2s;">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-pink-400 text-white px-6 py-1 rounded-full text-xs font-bold tracking-widest shadow-md">一番人気</div>
                     <h3 class="text-xl font-bold mb-4">3回継続コース</h3>
-                    <p class="text-sm mb-6 text-gray-500">効果を実感したい方に。全身のマッサージをじっくりとマスター。</p>
-                    <div class="text-2xl font-bold text-pink-400 mb-6">¥7,000 <span class="text-xs text-gray-400">/ 全3回</span></div>
-                    <a href="YOUR_GOOGLE_FORM_URL" target="_blank" class="block text-center btn-gradient py-2 rounded-full text-white font-bold">申し込む</a>
+                    <p class="text-sm text-gray-500 mb-8 flex-grow leading-relaxed">全身のマッサージをじっくり習得。効果を一番実感できるコースです。</p>
+                    <div class="text-3xl font-bold text-pink-400 mb-8 font-quicksand">¥7,000 <span class="text-xs text-gray-400 font-normal">/ 全3回</span></div>
+                    <a href="YOUR_GOOGLE_FORM_URL" target="_blank" class="block text-center py-3 rounded-full bg-pink-400 text-white font-bold hover:bg-pink-500 transition shadow-lg">予約する</a>
                 </div>
-                <!-- Card 3 -->
-                <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
-                    <h3 class="text-xl font-bold mb-4">ランチ会付き</h3>
-                    <p class="text-sm mb-6 text-gray-500">マッサージの後は、ママたちの情報交換＆リフレッシュタイム！</p>
-                    <div class="text-2xl font-bold text-pink-400 mb-6">¥4,000 <span class="text-xs text-gray-400">/ 120分</span></div>
-                    <a href="YOUR_GOOGLE_FORM_URL" target="_blank" class="block text-center border-2 border-pink-200 py-2 rounded-full text-pink-400 font-bold hover:bg-pink-50 transition">申し込む</a>
+                
+                <!-- ランチ付 -->
+                <div class="bg-white p-10 rounded-[40px] border border-gray-100 shadow-sm hover:shadow-xl transition-shadow flex flex-col fade-up" style="transition-delay: 0.4s;">
+                    <h3 class="text-xl font-bold mb-4">ランチ会付レッスン</h3>
+                    <p class="text-sm text-gray-400 mb-8 flex-grow leading-relaxed">マッサージの後は、ママたちのリフレッシュタイム！ランチで癒やしのひとときを。</p>
+                    <div class="text-3xl font-bold text-pink-400 mb-8 font-quicksand">¥4,000 <span class="text-xs text-gray-400 font-normal">/ 120分</span></div>
+                    <a href="YOUR_GOOGLE_FORM_URL" target="_blank" class="block text-center py-3 rounded-full border-2 border-pink-200 text-pink-400 font-bold hover:bg-pink-400 hover:text-white transition">予約する</a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- CTA Section -->
-    <section class="bg-pink-400 py-16 text-center text-white">
-        <h2 class="text-2xl md:text-3xl font-bold mb-6">まずは気軽にご相談ください</h2>
-        <p class="mb-8 opacity-90">無理な勧誘は一切ありません。ママのお悩みを聞かせてください。</p>
-        <a href="YOUR_GOOGLE_FORM_URL" target="_blank" class="bg-white text-pink-400 px-10 py-4 rounded-full font-bold shadow-lg hover:bg-gray-50 inline-block transition">
-            Googleフォームで予約・相談
-        </a>
-        <p class="mt-4 text-xs opacity-75">※クリックするとGoogleフォームが開きます</p>
+    <!-- メッセージ -->
+    <section class="py-24 bg-pink-400 text-white text-center relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-6 relative z-10">
+            <h2 class="text-2xl md:text-4xl font-bold mb-8 leading-tight">赤ちゃんとママの笑顔が、<br>私の喜びです。</h2>
+            <p class="mb-12 opacity-90 leading-loose max-w-2xl mx-auto text-sm md:text-base">
+                「SAKURA」が、ママたちの心を癒やし、笑顔になれる「止まり木」のような場所になれたら嬉しいです。些細なお悩みも、ぜひお気軽にご相談くださいね。
+            </p>
+            <a href="YOUR_GOOGLE_FORM_URL" target="_blank" class="inline-block bg-white text-pink-400 px-12 py-5 rounded-full font-bold text-xl btn-hover shadow-2xl">
+                今すぐ相談・予約する
+            </a>
+            <p class="mt-4 text-xs opacity-70 tracking-widest uppercase">※Google Formへ移動します</p>
+        </div>
     </section>
 
-    <!-- Footer -->
-    <footer id="access" class="bg-gray-50 pt-20 pb-10">
-        <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-12 border-b border-gray-200 pb-12">
-            <div>
-                <h2 class="text-2xl font-bold mb-6 font-quicksand text-pink-400">SAKURA</h2>
-                <p class="text-sm mb-4">
+    <!-- フッター -->
+    <footer id="contact" class="bg-gray-50 pt-24 pb-12">
+        <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-16 border-b border-gray-200 pb-16">
+            <div class="fade-up text-center md:text-left">
+                <div class="flex flex-col mb-6">
+                    <span class="text-2xl font-quicksand font-bold text-pink-400 tracking-tighter uppercase">SAKURA</span>
+                    <span class="text-[10px] text-gray-400 leading-none uppercase tracking-widest font-bold">Baby Massage Salon</span>
+                </div>
+                <p class="text-sm text-gray-500 mb-8 leading-relaxed font-medium">
                     奈良県生駒郡三郷町近郊（王寺町・斑鳩町エリア）<br>
-                    ご自宅やカフェへの出張レッスンも承ります。
+                    ご自宅やカフェへの出張レッスンも承ります。<br>
+                    【営業時間】10:00 - 16:00 (平日)
                 </p>
-                <div class="flex space-x-4">
-                    <!-- インスタへのリンク -->
-                    <a href="#" class="text-gray-400 hover:text-pink-400">Instagram</a>
-                    <a href="#" class="text-gray-400 hover:text-pink-400">Facebook</a>
+                <div class="flex justify-center md:justify-start space-x-6 font-bold text-gray-400">
+                    <!-- Instagramリンクなどをここに入れます -->
+                    <a href="#" target="_blank" class="hover:text-pink-400 transition text-sm">Instagram</a>
                 </div>
             </div>
-            <div class="text-sm text-gray-500">
-                <h4 class="font-bold text-gray-800 mb-4 italic">Message</h4>
-                <p>
-                    赤ちゃんとの毎日は、喜びだけでなく、時には孤独や疲れを感じることもあるかもしれません。SAKURAが、そんなママたちの心を癒やし、笑顔になれる「止まり木」のような場所になれたら嬉しいです。
+            <div class="fade-up text-center md:text-left" style="transition-delay: 0.2s;">
+                <h4 class="font-bold text-gray-800 mb-6 italic underline decoration-pink-200 decoration-4 underline-offset-8">Access</h4>
+                <p class="text-sm text-gray-500 leading-relaxed font-medium">
+                    場所の詳細はご予約時にお伝えしております。<br>
+                    三郷町内および近郊であれば、往復交通費無料で出張も可能です。お気軽にご相談ください。
                 </p>
             </div>
         </div>
-        <div class="text-center mt-10 text-xs text-gray-400">
-            © 2026 Baby Massage SAKURA.
+        <div class="text-center mt-12 text-xs text-gray-300 font-quicksand tracking-[0.2em] uppercase font-bold">
+            © 2026 Baby Massage SAKURA. All Rights Reserved.
         </div>
     </footer>
 
     <script>
-        // スクロール時に要素を表示させるアニメーション
+        // ふわっと表示させるスクリプト
         const observerOptions = { threshold: 0.1 };
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
@@ -180,10 +214,7 @@
             });
         }, observerOptions);
 
-        document.querySelectorAll('section').forEach(section => {
-            section.classList.add('fade-in');
-            observer.observe(section);
-        });
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
     </script>
 </body>
 </html>
